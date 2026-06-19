@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech Support Ticket System</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+    padding:30px;
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    color:#333;
+    margin-bottom:20px;
+}
+
+.ticket-form{
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+input, textarea, select{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    background:#007bff;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+.ticket-list{
+    margin-top:25px;
+}
+
+.ticket{
+    background:white;
+    padding:15px;
+    margin-bottom:15px;
+    border-left:5px solid #007bff;
+    border-radius:8px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.ticket h3{
+    margin-bottom:8px;
+}
+
+.high{
+    border-left-color:red;
+}
+
+.medium{
+    border-left-color:orange;
+}
+
+.low{
+    border-left-color:green;
+}
+
+.delete-btn{
+    background:red;
+    margin-top:10px;
+}
+
+.delete-btn:hover{
+    background:darkred;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Tech Support Ticket System</h1>
+
+    <div class="ticket-form">
+        <input type="text" id="name" placeholder="Enter Your Name">
+
+        <textarea id="issue"
+            placeholder="Describe Your Issue"></textarea>
+
+        <select id="priority">
+            <option value="Low">Low Priority</option>
+            <option value="Medium">Medium Priority</option>
+            <option value="High">High Priority</option>
+        </select>
+
+        <button onclick="createTicket()">
+            Submit Ticket
+        </button>
+    </div>
+
+    <div class="ticket-list" id="ticketList"></div>
+</div>
+
+<script>
+function createTicket() {
+
+    let name = document.getElementById("name").value;
+    let issue = document.getElementById("issue").value;
+    let priority = document.getElementById("priority").value;
+
+    if(name === "" || issue === "") {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    let ticket = document.createElement("div");
+
+    ticket.classList.add("ticket");
+
+    if(priority === "High"){
+        ticket.classList.add("high");
+    }
+    else if(priority === "Medium"){
+        ticket.classList.add("medium");
+    }
+    else{
+        ticket.classList.add("low");
+    }
+
+    ticket.innerHTML = `
+        <h3>${name}</h3>
+        <p><strong>Issue:</strong> ${issue}</p>
+        <p><strong>Priority:</strong> ${priority}</p>
+        <button class="delete-btn"
+        onclick="this.parentElement.remove()">
+        Delete Ticket
+        </button>
+    `;
+
+    document.getElementById("ticketList")
+            .appendChild(ticket);
+
+    document.getElementById("name").value = "";
+    document.getElementById("issue").value = "";
+    document.getElementById("priority").value = "Low";
+}
+</script>
+
+</body>
+</html>
